@@ -88,6 +88,10 @@ Initialize the environment using the two following commands:
 
 ## Processing bricks deployment
 
+To deploy any of these bricks, use the command `rs_deploy install ${brick}`.
+
+**Remark**: Make sure you sourced the `s1pro-env-init.sh` first.
+
 ### Processing-common
 
 The first brick to deploy is the `processing-common` brick. It holds all the ingester pods and the pods used in all processing productions such as the prip.
@@ -121,7 +125,3 @@ The `testing` bricks holds the data simulators.
 
 Requirements:
  - several infra nodes (labeled `node-role.kubernetes.io/worker=infra`)
-
-To deploy any of these bricks, use the command `rs_deploy install ${brick}`.
-
-**Remark**: Make sure you sourced the `s1pro-env-init.sh` first.
