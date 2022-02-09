@@ -68,7 +68,7 @@ Once this configuration is finished, upload the modified directory to a private 
    - `REPO_CONF`: the address to your private repository
    - `BRANCH`: the name of the release you want to use
    - `BRANCH_CONF`: the name of the branch to use on your private repository
- - Run the command `rs_init setup.conf`
+ - Run the command `rs_init init`
 
 **Advice**: Prepare a github token beforehand
 
@@ -77,10 +77,20 @@ Once this configuration is finished, upload the modified directory to a private 
  - Modify the file `env/modules/kafka.sh`: 
    - change all `--zookeeper` by `--bootstrap-server`
    - change `get statefulset kafka` line 46 by `get statefulset kafka-cluster-kafka`
+   - at lines 103, 104 and, 108, add `-c ${KAFKA_CONTAINER}` after `-c ${KAFKA_POD}`
  - Modify the file `env/modules/mongo.sh`
    - comment the line: `rs_init_mongo.sh`
    - change the value of the variable `MONGO_PRIMARY` to `mongodb-0`
-   - change `kubectl -n ${MONGO_NAMESPACE} exec -ti ${MONGO_PRIMARY} -- mongo` to `kubectl -n ${MONGO_NAMESPACE} exec -ti ${MONGO_PRIMARY} -- mongo -u root -p ${MONGO_ROOT_PASS}`
+   - change `kubectl -n ${MONGO_NAMESPACE} exec -ti ${MONGO_PRIMARY} -- mongo` to `kubectl -n ${MONGO_NAMESPACE} exec -ti ${MONGO_PRIMARY} -c mongodb -- mongo -u root -p ${MONGODB_ROOT_PASS}`
+
+ - Configure `s3cmd`:
+   - install s3cmd: `sudo apt-get install s3cmd`
+   - create the file `/home/safescale/.s3cfg` following this [documentation](https://s3tools.org/kb/item14.htm). Of all the fields, only the following are really necessary:
+     - host_base
+     - host_bucket
+     - access_key
+     - secret_key
+     - use_https
 
 Initialize the environment using the two following commands:
  - `source env/config/env/s1pro-env-init.sh`
@@ -94,7 +104,7 @@ To deploy any of these bricks, use the command `rs_deploy install ${brick}`.
 
 ### Processing-common
 
-The first brick to deploy is the `processing-common` brick. It holds all the ingester pods and the pods used in all processing productions such as the prip.
+The first brick to deploy is the `common` brick. It holds all the ingester pods and the pods used in all processing productions such as the prip.
 
 Requirements:
  - several infra nodes (labeled `node-role.kubernetes.io/worker=infra`)
@@ -118,6 +128,8 @@ Requirements:
  - several infra nodes (labeled `node-role.kubernetes.io/worker=infra`)
  - one "l0" processor with '7 CPU' (labeled `node-role.kubernetes.io/processor=s3_l0`)
  - one "acq" processor with '7 CPU' (labeled `node-role.kubernetes.io/processor=s3_acq`)
+
+**WARNING**: change the image to have the s3-acq-ipf processor
 
 ### Testing
 
