@@ -14,8 +14,8 @@ This aims to provide complementary information about configuration and time esti
 
 Following topics are covered:
   * Requirements - Both Integrators system and cloud provider target
-  * [Quickstart walkthrough](.#quickstart-walkthrough) - [README.md](https://github.com/COPRS/infrastructure/blob/release/0.3.0/README.md) with comments and time estimation
-  * [Extra configuration](.#extra-configuration) - Manual steps with some details
+  * [Quickstart walkthrough](#quickstart-walkthrough) - [README.md](https://github.com/COPRS/infrastructure/blob/release/0.3.0/README.md) with comments and time estimation
+  * [Extra configuration](#extra-configuration) - Manual steps with some details
 
 
 ## Integrator's system requirements (machine named as Bastion in project README)
@@ -43,7 +43,7 @@ In order to complete the deployment, one needs to have enough privileges in orde
   * Domain Name,  with API secrets with enough privileges on the zone in order to configure CertManager (Used for certificates creation and renewal) 
   * S3 buckets,  with Cloud Provider API secrets with enough privileges to read/write in the created buckets. (Used for backups, metrics data)
 
-Examples of these configurations are detailed in [Extra configuration](.#extra-configuration) of this document.
+Examples of these configurations are detailed in [Extra configuration](#extra-configuration) of this document.
 
 ## Quickstart walkthrough
 
@@ -186,7 +186,7 @@ As some step of the deployment are taking computation time without interaction, 
     ``` 
  
 
-  * Configure applications - See [Extra configuration](.#extra-configuration) part of this document for help. (Time estimation: N/A)
+  * Configure applications - See [Extra configuration](#extra-configuration) part of this document for help. (Time estimation: N/A)
 
     The following configuration has to be done before next step:
 
