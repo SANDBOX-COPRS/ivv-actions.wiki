@@ -26,6 +26,10 @@ Pour écrire un test il faut:
 Pour exécuter un test on doit:
 - préparer la liste des bugs associés quelque soit leur statut
 - dérouler le test et vérifier que les bugs sont clos ou non => on peut rouvrir un bug clos s'il est de nouveau là, on peut créer un nouveau si nécessaire
+- **Attention**:
+  - un cas avec un bug est forcément Failed
+  - un cas Failed trace forcément un bug
+  - un cas Partiellement OK signifie qu'une partie du pas de test n'est pas exécutable (hors périmètre)
 
 # VCD
 ## Présentation
