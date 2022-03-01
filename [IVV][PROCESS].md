@@ -33,6 +33,22 @@ Pour exécuter un test on doit:
   - un pas Non testable concerne une fonction hors périmètre
   - un pas Bloqué ?? trace un bug qui bloque le test
 
+# Cluster
+**Prérequis:**
+***
+* Le cluster est déjà installé,
+* On a un Unix qui tourne,
+* On souhaite exécuter une campagne de test.
+
+## Préparer sa machine Unix
+Installer les prérequis préconisés par le manuel Infrastructure: https://github.com/SANDBOX-COPRS/ivv-actions/wiki/Infrastructure-deployment-manual#integrators-system-requirements-machine-named-as-bastion-in-project-readme
+
+## Se connecter au cluster
+
+
+
+
+
 # VCD
 ## Présentation
 Le fichier VCD est un résumé 
@@ -47,3 +63,4 @@ Le fichier VCD est un résumé
 ## Outils
 
 ## Sécuriser
+
