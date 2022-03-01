@@ -1,6 +1,6 @@
 # Squash TM
 Test et bonnes pratiques
-# Base
+## Base
 La base de tests est créée à partir des fonctions du système et des exigences.
 Le but étant que toutes les exigences soit couvertes à 100% dans un ou plusieurs tests.
 
