@@ -42,6 +42,10 @@ Pour exécuter un test on doit:
 
 ## Préparer sa machine Unix
 Installer les prérequis préconisés par le manuel Infrastructure: https://github.com/SANDBOX-COPRS/ivv-actions/wiki/Infrastructure-deployment-manual#integrators-system-requirements-machine-named-as-bastion-in-project-readme
+### SafeScale
+Pour **installer Safescale **sous Ubuntu: https://github.com/CS-SI/SafeScale/blob/master/doc/build/UBUNTU_BUILD.md
+   Sinon il y a un autre doc pour les autres environnement.
+
 
 ## Se connecter au cluster
 
