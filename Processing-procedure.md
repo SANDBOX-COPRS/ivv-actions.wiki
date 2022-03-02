@@ -165,7 +165,7 @@ To delete S3 sessions:
 - make a wildcard query:
   - `curl -XGET http://elasticsearch-processing-es-coordinating.infra.svc.cluster.local:9200/<index>/_search?pretty -H 'Content-type: application/json' -d '{"query":{"wildacrd":{"variable":"val*"}}}'` 
 
-NB: to delete all values in an index, use the matchall query: `'{"query":{"matchall":{}}}'`
+NB: to delete all values in an index, use the matchall query: `'{"query":{"match_all":{}}}'`
 
 #### Delete data
 - delete a specific value:
@@ -195,6 +195,11 @@ NB: to delete all values in an index, use the matchall query: `'{"query":{"match
 **NB**: all files and directories in the bucket must be written with their full path (ex: "s3://my-bucket/my-directory/my-file)
 
 ### mongodb
+
+The sourcing of the file `env/config/env/s1pro-env-init.sh` allows you to have the mongodb password in an environment variable.
+
+This way, you can connect to mongodb using the command:
+`kubectl exec -it -n infra mongodb-0 -c mongodb -- mongo -u root -p $MONGODB_ROOT_PASS`
 
 All the processing data are in the `coprs` database, so the first command must **always** be: `use coprs`
 - delete a value:
