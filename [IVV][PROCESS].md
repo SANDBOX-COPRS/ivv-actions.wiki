@@ -56,7 +56,13 @@ Pour exécuter les tests SafeScale suffit.
 ## Se connecter au cluster
 
 
+* Créer le dossier puis le fichier: `.safescale/tenants.yaml`
+  il s'agit des informations de connexion au tenant cloud où se trouve la plateforme ivv (cf chapitre suivant tenants.yaml)
 
+
+## Se connecter au cluster
+* Lancer le binaired safescaled: `/usr/local/bin/safescaled`
+* Dans un autre terminal utiliser le client safescale, pour se connecter : `safescale ssh connect gw-ivv-cluster`
 
 
 # VCD
