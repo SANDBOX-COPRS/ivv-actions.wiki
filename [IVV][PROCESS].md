@@ -64,6 +64,14 @@ Pour exécuter les tests SafeScale suffit.
 * Lancer le binaired safescaled: `/usr/local/bin/safescaled`
 * Dans un autre terminal utiliser le client safescale, pour se connecter : `safescale ssh connect gw-ivv-cluster`
 
+## Utiliser les mocks
+https://github.com/COPRS/production-common/tree/0.3.0-rc11/rs-testing
+Les mocks sont disponibles dans le répertoire production-common.
+Pour les installer, suivre le README du rs-testing.
+
+
+## Utiliser les accès ESA (au lieu des mocks)
+
 
 # VCD
 ## Présentation
