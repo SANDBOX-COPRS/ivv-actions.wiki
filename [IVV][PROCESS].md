@@ -33,46 +33,6 @@ Pour exécuter un test on doit:
   - un pas Non testable concerne une fonction hors périmètre
   - un pas Bloqué ?? trace un bug qui bloque le test
 
-# Cluster
-**Prérequis:**
-***
-* Le cluster est déjà installé,
-* On a un Unix qui tourne,
-* On souhaite exécuter une campagne de test.
-
-## Préparer sa machine Unix
-Installer les prérequis préconisés par le manuel Infrastructure: https://github.com/SANDBOX-COPRS/ivv-actions/wiki/Infrastructure-deployment-manual#integrators-system-requirements-machine-named-as-bastion-in-project-readme
-### SafeScale
-On peut récupérer les binaires déjà compilés en téléchargeant la dernière version:
-https://github.com/CS-SI/SafeScale/releases/download/v21.11.0/safescale-v21.11.0-linux-amd64.tar.gz
-
-* Placer le zip dans /home
-* Puis dézipper: `tar -xvzf safescale-v21.11.0-linux-amd64.tar.gz`
-* Supprimer le zip: rm safescale-v21.11.0-linux-amd64.tar.gz
-* Déplacer les binaires: `sudo mv safescale* /usr/local/bin/`
-
-Pour exécuter les tests SafeScale suffit.
-
-## Se connecter au cluster
-
-
-* Créer le dossier puis le fichier: `.safescale/tenants.yaml`
-  il s'agit des informations de connexion au tenant cloud où se trouve la plateforme ivv (cf chapitre suivant tenants.yaml)
-
-
-## Se connecter au cluster
-* Lancer le binaired safescaled: `/usr/local/bin/safescaled`
-* Dans un autre terminal utiliser le client safescale, pour se connecter : `safescale ssh connect gw-ivv-cluster`
-
-## Utiliser les mocks
-https://github.com/COPRS/production-common/tree/0.3.0-rc11/rs-testing
-Les mocks sont disponibles dans le répertoire production-common.
-Pour les installer, suivre le README du rs-testing.
-
-
-## Utiliser les accès ESA (au lieu des mocks)
-
-
 # VCD
 ## Présentation
 Le fichier VCD est un résumé 
