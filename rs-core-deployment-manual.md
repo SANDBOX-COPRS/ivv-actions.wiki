@@ -1,0 +1,78 @@
+# S2-core deployment manual
+
+## Deploying the mocks
+
+Following the [documentation](https://github.com/COPRS/production-common/tree/1.1.0-rc1/rs-testing), deploy an S2 mock.
+
+- Add the rs-helm helm repo: 
+```bash
+helm repo add rs-helm http://artifactory.coprs.esa-copernicus.eu/artifactory/api/helm/rs-helm
+```
+- Install the S2 mock:
+```bash
+helm install rs-xbip-mock-s2 rs-helm/rs-mock-webdav --version 1.1.0 --set image.imagePullSecrets=spring-cloud-dataflow-registry-dockersecret --set mock.webdav_mission=S2 --set mock.webdav_station=SGS_ -n processing
+```
+
+## rs-core preparation
+
+### core-ingestion
+
+- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu:443/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.1.1-rc1.zip`)
+- Change the following values :
+  - `app.*.spring.kafka.bootstrap-servers` to `kafka-cluster-kafka-bootstrap.infra.svc.cluster.local:9092`
+  - `app.ingestion-trigger.mongodb.host` to `mongodb-0.mongodb-headless.database.svc.cluster.local`
+  - `app.ingestion-filter.ingestion-filter.config.S*.cron-definition` to `* * * ? * * *`
+  - `deployer.*.kubernetes.imagePullSecrets` to `spring-cloud-dataflow-registry-dockersecret`
+  - `app.*.obs.endpoint` to `http://oss.eu-west-0.prod-cloud-ocb.orange-business.com`
+
+-  Change the inbox and host values to match the desired values.
+
+### core-metadata
+
+- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu:443/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.1.1-rc1.zip`)
+- Change the following values :
+  - `app.*.spring.kafka.bootstrap-servers` to `kafka-cluster-kafka-bootstrap.infra.svc.cluster.local:9092`
+  - `app.metadata-extraction.elasticsearch.host` to `elasticsearch-processing-es-coordinating.database.svc.cluster.local`
+  - `deployer.*.kubernetes.imagePullSecrets` to `spring-cloud-dataflow-registry-dockersecret`
+  - `app.*.obs.endpoint` to `http://oss.eu-west-0.prod-cloud-ocb.orange-business.com`
+
+### core-auxip
+
+- Copy the configuration used for core-ingestion
+- In the `stream-application-list.properties`, add the line:
+```
+processor.ingestion-uncompress=docker:artifactory.coprs.esa-copernicus.eu/werum-docker/rs-core-compression-worker:1.1.1-rc1
+```
+- In the file `stream-definition.properties`, change the stream definition to:
+```
+ingestion-trigger | ingestion-filter | ingestion-worker | ingestion-uncompress > :catalog-jobs
+```
+- Change the inbox parameters to match the S2_AUX_ZIP parameters and regex
+- Add the compression-worker applications parameters:
+- Add the compression-worker deployer properties
+
+## Deploying the rs-core
+
+Once the rs-core are configured, zip the configuration and use the [infrastructure](https://github.com/COPRS/infrastructure/tree/release/0.7.0) playbook to deploy the streams :
+```bash
+ansible-playbook deploy-rs-addon.yaml \     
+    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-ingestion-zip> \
+  -e stream_name=ingestion -b -e rs_addon_url.scheme=''
+```
+```bash
+ansible-playbook deploy-rs-addon.yaml \     
+    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-auxip-zip> \
+  -e stream_name=auxip -b -e rs_addon_url.scheme=''
+```
+```bash
+ansible-playbook deploy-rs-addon.yaml \     
+    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-metadata-zip> \
+  -e stream_name=metadata -b -e rs_addon_url.scheme=''
+```
+
+## Ingest data through the mock
+
+- Connect to the s2 mock: `kubectl exec -it -n processing rs-xbip-mock-s2-0 -c rs-xbip-mock-s2-webdav -- bash`
+- Add your s3cfg config in `/root/.s3cfg`
+- Go to `/var/lib/data/dav/NOMINAL/SGS_`
+- Copy the mock files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> S2(A|B)/<my-folder>`
