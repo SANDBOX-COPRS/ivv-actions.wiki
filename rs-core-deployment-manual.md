@@ -74,5 +74,5 @@ ansible-playbook deploy-rs-addon.yaml \
 
 - Connect to the s2 mock: `kubectl exec -it -n processing rs-xbip-mock-s2-0 -c rs-xbip-mock-s2-webdav -- bash`
 - Add your s3cfg config in `/root/.s3cfg`
-- Go to `/var/lib/data/dav/NOMINAL/SGS_`
+- Go to `/var/lib/dav/data/NOMINAL/SGS_`
 - Copy the mock files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> S2(A|B)/<my-folder>`
