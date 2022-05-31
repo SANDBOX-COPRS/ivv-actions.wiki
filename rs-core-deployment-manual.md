@@ -57,12 +57,12 @@ Once the rs-core are configured, zip the configuration and use the [infrastructu
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
     -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-ingestion-zip> \
-  -e stream_name=ingestion -b -e rs_addon_url.scheme=''
+  -e stream_name=ingestion -b
 ```
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
     -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-auxip-zip> \
-  -e stream_name=auxip -b -e rs_addon_url.scheme=''
+  -e stream_name=auxip -b
 ```
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
