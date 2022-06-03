@@ -163,7 +163,7 @@ To delete S3 sessions:
 - make a query:
   - `curl -XGET http://elasticsearch-processing-es-coordinating.infra.svc.cluster.local:9200/<index>/_search?pretty -H 'Content-type: application/json' -d '{"query":{"match":{"variable":"value1"}}}'` 
 - make a wildcard query:
-  - `curl -XGET http://elasticsearch-processing-es-coordinating.infra.svc.cluster.local:9200/<index>/_search?pretty -H 'Content-type: application/json' -d '{"query":{"wildacrd":{"variable":"val*"}}}'` 
+  - `curl -XGET http://elasticsearch-processing-es-coordinating.infra.svc.cluster.local:9200/<index>/_search?pretty -H 'Content-type: application/json' -d '{"query":{"wildcard":{"variable":"val*"}}}'` 
 
 NB: to delete all values in an index, use the matchall query: `'{"query":{"match_all":{}}}'`
 
