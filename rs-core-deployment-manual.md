@@ -1,6 +1,7 @@
 # S2-core deployment manual
 
 ## Create the Elasticsearch indices
+
 Retrieve the latest indices mapping from the production common repository and create the indices with the correct mapping: https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/indices.md
 
 You can use the code below to ease the creation. You just need to update the `indices` and `mapping` variables :
@@ -11,6 +12,30 @@ indices=( mpl_orbpre mpl_orbres mpl_orbsct aux_obmemc aux_poeorb aux_preorb aux_
 mapping='{"mappings":{"properties":{"creationTime":{"type":"date"},"insertionTime":{"type":"date"}}}}';
 for indice in ${indices[@]}; do curlcmd="curl -X PUT '${es_svc_ip}:${es_svc_port}/${indice}' -H 'Content-Type: application/json' -d '${mapping}' "; eval ${curlcmd} ; done ;
 ```
+
+## Create the secrets
+
+### Mongodb
+
+Following the [documentation](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/secret.md), create the secrets for mongodb:
+
+```bash
+kubectl -n processing create secret generic mongodlq --from-literal=USERNAME=<MONGO_USER> --from-literal=PASSWORD=<MONGO_PASSWORD>
+kubectl -n processing create secret generic mongoingestion --from-literal=USERNAME=<MONGO_USER> --from-literal=PASSWORD=<MONGO_PASSWORD>
+kubectl -n processing create secret generic mongopreparation --from-literal=USERNAME=<MONGO_USER> --from-literal=PASSWORD=<MONGO_PASSWORD>
+```
+
+### OBS
+
+Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#credentials), create the secret for the Object Storage:
+```bash
+kubectl -n processing create secret generic obs --from-literal=USER_ID=<ACCESS_KEY_ID> --from-literal=USER_SECRET=<SECRET_ACCESS_KEY>
+```
+
+## Create the Object Storage buckets
+Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
+- `s3cmd mb s3://<BUCKET_NAME>`
+- `aws s3 mb s3://<BUCKET_NAME>`
 
 ## Deploying the mocks
 
