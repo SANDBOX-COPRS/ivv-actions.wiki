@@ -32,6 +32,13 @@ Following the [documention](https://github.com/COPRS/production-common/blob/1.3.
 kubectl -n processing create secret generic obs --from-literal=USER_ID=<ACCESS_KEY_ID> --from-literal=USER_SECRET=<SECRET_ACCESS_KEY>
 ```
 
+### XBIP CGS1
+
+Create the missing secret for the CGS1:
+```bash
+kubectl -n processing create secret generic xbipcgs01 --from-literal=USERNAME=<USERNAME> --from-literal=PASSWORD=<PASSWORD> 
+```
+
 ## Create the Object Storage buckets
 Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
 - `s3cmd mb s3://<BUCKET_NAME>`
@@ -111,5 +118,13 @@ ansible-playbook deploy-rs-addon.yaml \
 
 - Connect to the s2 mock: `kubectl exec -it -n processing rs-xbip-mock-s2-0 -c rs-xbip-mock-s2-webdav -- bash`
 - Add your s3cfg config in `/root/.s3cfg`
+
+### Sessions
+
 - Go to `/var/lib/dav/data/NOMINAL/SGS_`
-- Copy the mock files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> S2(A|B)/<my-folder>`
+- Copy the session files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> S2(A|B)/<my-folder>`
+
+### AUXs
+
+- Go to `/var/lib/dav/data/NOMINAL/AUX`
+- Copy the AUX files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> .`
