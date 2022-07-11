@@ -127,4 +127,4 @@ ansible-playbook deploy-rs-addon.yaml \
 ### AUXs
 
 - Go to `/var/lib/dav/data/NOMINAL/AUX`
-- Copy the AUX files from the bucket to the appropriate folder: `s3cmd get -r <my-s3-bucket-folder> .`
+- Copy the AUX files from the bucket to the current folder: `s3cmd get -r <my-s3-bucket-folder> .`
