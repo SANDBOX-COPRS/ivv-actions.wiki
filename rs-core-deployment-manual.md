@@ -1,5 +1,17 @@
 # S2-core deployment manual
 
+## Create the Elasticsearch indices
+Retrieve the latest indices mapping from the production common repository and create the indices with the correct mapping: https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/indices.md
+
+You can use the code below to ease the creation. You just need to update the `indices` and `mapping` variables :
+```bash
+es_svc_ip=$(kubectl -n database get service/elasticsearch-processing-es-http -o jsonpath='{.spec.clusterIP}');
+es_svc_port=$(kubectl -n database get service/elasticsearch-processing-es-http -o jsonpath='{.spec.ports[].port}');
+indices=( mpl_orbpre mpl_orbres mpl_orbsct aux_obmemc aux_poeorb aux_preorb aux_resorb aux_cal aux_pp1 aux_pp2 aux_ins aux_wnd aux_ice aux_wav raw session aux_ece aux_scs aux_itc aux_scf aux_tec aux_tro s2_aux s3_aux );
+mapping='{"mappings":{"properties":{"creationTime":{"type":"date"},"insertionTime":{"type":"date"}}}}';
+for indice in ${indices[@]}; do curlcmd="curl -X PUT '${es_svc_ip}:${es_svc_port}/${indice}' -H 'Content-Type: application/json' -d '${mapping}' "; eval ${curlcmd} ; done ;
+```
+
 ## Deploying the mocks
 
 Following the [documentation](https://github.com/COPRS/production-common/tree/1.1.0-rc1/rs-testing), deploy an S2 mock.
