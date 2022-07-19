@@ -63,6 +63,26 @@ helm repo add rs-helm http://artifactory.coprs.esa-copernicus.eu/artifactory/api
 helm install rs-xbip-mock-s2 rs-helm/rs-mock-webdav --version 1.1.0 --set image.imagePullSecrets=spring-cloud-dataflow-registry-dockersecret --set mock.webdav_mission=S2 --set mock.webdav_station=SGS_ -n processing
 ```
 
+- Edit the StatefulSet to change the node affinity:
+```bash
+toto
+```
+
+And Change from 
+```Yaml
+- matchExpressions:
+  - key: node-role.kubernetes.io/worker
+    operator: In
+    values:
+    - infra
+```
+
+to (adapt the label to your value) :
+```Yaml
+- matchExpressions:
+  - key: node-role.kubernetes.io/core_processing
+    operator: Exists
+```
 ## rs-core preparation
 
 ### core-ingestion
