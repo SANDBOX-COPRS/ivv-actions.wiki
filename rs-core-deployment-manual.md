@@ -65,10 +65,10 @@ helm install rs-xbip-mock-s2 rs-helm/rs-mock-webdav --version 1.1.0 --set image.
 
 - Edit the StatefulSet to change the node affinity:
 ```bash
-toto
+kubectl -n processing edit sts rs-xbip-mock-s2
 ```
 
-And Change from 
+And Change the content starting line 41 from:
 ```Yaml
 - matchExpressions:
   - key: node-role.kubernetes.io/worker
@@ -83,6 +83,13 @@ to (adapt the label to your value) :
   - key: node-role.kubernetes.io/core_processing
     operator: Exists
 ```
+
+- And redeploy the pod to take into account the modifications:
+```bash
+kubectl -n processing scale sts rs-xbip-mock-s2 --replicas=0
+kubectl -n processing scale sts rs-xbip-mock-s2 --replicas=1
+```
+
 ## rs-core preparation
 
 ### core-ingestion
