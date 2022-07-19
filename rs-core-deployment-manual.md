@@ -39,6 +39,12 @@ Create the missing secret for the CGS1:
 kubectl -n processing create secret generic xbipcgs01 --from-literal=USERNAME=<USERNAME> --from-literal=PASSWORD=<PASSWORD> 
 ```
 
+### Mock
+Create the missing secret for the mock (you can use the same credentials from above):
+```bash
+kubectl -n processing create secret generic mock --from-literal=USERNAME=<USERNAME> --from-literal=PASSWORD=<PASSWORD> 
+```
+
 ## Create the Object Storage buckets
 Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
 - `s3cmd mb s3://<BUCKET_NAME>`
