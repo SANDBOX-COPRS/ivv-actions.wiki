@@ -122,6 +122,13 @@ use_https = True
 
 ## rs-core preparation
 
+### rs-metadata-catalog-searchcontroller
+
+- Deploy the component rs-metadata-catalog-searchcontroller:
+```bash
+helm install rs-helm/rs-metadata-catalog-searchcontroller -n processing --set elasticsearch.host=elasticsearch-processing-es-coordinating.database.svc.cluster.local --generate-name
+```
+
 ### core-ingestion
 
 - Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.3.0-rc1.zip`)
