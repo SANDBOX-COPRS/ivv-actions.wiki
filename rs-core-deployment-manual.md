@@ -61,24 +61,24 @@ helm install rs-xbip-mock-s2 rs-helm/rs-mock-webdav --version 1.1.0 --set image.
 
 ### core-ingestion
 
-- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu:443/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.1.1-rc1.zip`)
+- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.3.0-rc1.zip`)
 - Change the following values :
-  - `app.*.spring.kafka.bootstrap-servers` to `kafka-cluster-kafka-bootstrap.infra.svc.cluster.local:9092`
-  - `app.ingestion-trigger.mongodb.host` to `mongodb-0.mongodb-headless.database.svc.cluster.local`
   - `app.ingestion-filter.ingestion-filter.config.S*.cron-definition` to `* * * ? * * *`
-  - `deployer.*.kubernetes.imagePullSecrets` to `spring-cloud-dataflow-registry-dockersecret`
-  - `app.*.obs.endpoint` to `http://oss.eu-west-0.prod-cloud-ocb.orange-business.com`
+
+- Add the nodeAffinity configuration anywhere in the file  (adapt the label to your value) :
+  - `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/core_processing', operator: 'Exists'}]}]}}`
 
 -  Change the inbox and host values to match the desired values.
 
 ### core-metadata
 
-- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu:443/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.1.1-rc1.zip`)
+- Download the desired rs-core (for instance `https://artifactory.coprs.esa-copernicus.eu/artifactory/rs-docker/rs-core/RS_CORE_INGESTION_1.3.0-rc1.zip`)
 - Change the following values :
-  - `app.*.spring.kafka.bootstrap-servers` to `kafka-cluster-kafka-bootstrap.infra.svc.cluster.local:9092`
   - `app.metadata-extraction.elasticsearch.host` to `elasticsearch-processing-es-coordinating.database.svc.cluster.local`
-  - `deployer.*.kubernetes.imagePullSecrets` to `spring-cloud-dataflow-registry-dockersecret`
-  - `app.*.obs.endpoint` to `http://oss.eu-west-0.prod-cloud-ocb.orange-business.com`
+  - `app.metadata-extraction.worker.product-categories.s2-aux.pattern-config` to `^(S2)(A|B|_)_(OPER|TEST)_((AUX|GIP)_[0-9A-Z_]{7})(.*)$`
+
+- Add the nodeAffinity configuration anywhere in the file  (adapt the label to your value) :
+  - `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/core_processing', operator: 'Exists'}]}]}}`
 
 ### core-auxip
 
