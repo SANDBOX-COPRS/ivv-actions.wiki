@@ -40,12 +40,31 @@ kubectl -n processing create secret generic xbipcgs01 --from-literal=USERNAME=<U
 ```
 
 ### Mock
+
 Create the missing secret for the mock (you can use the same credentials from above):
 ```bash
 kubectl -n processing create secret generic mock --from-literal=USERNAME=<USERNAME> --from-literal=PASSWORD=<PASSWORD> 
 ```
 
+## Create the mongodb user
+
+- Connect to the mongodb with the root user:
+```bash
+kubectl -n database exec -ti mongodb-0 -c mongodb -- mongo -u root -p <ROOT_PASSWORD>
+```
+
+- Switch to the `coprs` database:
+```bash
+use coprs
+```
+
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `coprs` database:
+```bash
+db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "coprs" }, { role: "readWrite", db: "coprs" } ] } )
+```
+
 ## Create the Object Storage buckets
+
 Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
 - `s3cmd mb s3://<BUCKET_NAME>`
 - `aws s3 mb s3://<BUCKET_NAME>`
