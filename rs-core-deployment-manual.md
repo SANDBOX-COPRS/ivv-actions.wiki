@@ -89,6 +89,17 @@ to (adapt the label to your value) :
 kubectl -n processing scale sts rs-xbip-mock-s2 --replicas=0
 kubectl -n processing scale sts rs-xbip-mock-s2 --replicas=1
 ```
+- Create the file `/root/.s3cfg` file on the pod rs-xbip-mock-s2-0:
+```
+[default]
+access_key = <ACCESS_KEY_ID>
+secret_key = <SECRET_ACCESS_KEY>
+check_ssl_certificate = True
+guess_mime_type = True
+host_base = http://oss.eu-west-0.prod-cloud-ocb.orange-business.com
+host_bucket = http://oss.eu-west-0.prod-cloud-ocb.orange-business.com
+use_https = True
+```
 
 ## rs-core preparation
 
