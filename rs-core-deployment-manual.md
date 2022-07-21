@@ -63,6 +63,23 @@ use coprs
 db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "coprs" }, { role: "readWrite", db: "coprs" } ] } )
 ```
 
+- Switch to the `pw-l0u` database:
+```bash
+use pw-l0u
+```
+
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `coprs` database:
+```bash
+db.grantRolesToUser(
+    "coprs",
+    [
+      { role: "userAdmin", db: "pw-l0u" },
+      { role: "readWrite", db: "pw-l0u" }
+    ]
+)
+
+```
+
 ## Create the Object Storage buckets
 
 Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
