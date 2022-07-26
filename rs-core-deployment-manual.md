@@ -143,7 +143,7 @@ use_https = True
 
 - Deploy the component rs-metadata-catalog-searchcontroller:
 ```bash
-helm install rs-helm/rs-metadata-catalog-searchcontroller -n processing --set elasticsearch.host=elasticsearch-processing-es-coordinating.database.svc.cluster.local --generate-name
+helm install rs-metadata-catalog-searchcontroller rs-helm/rs-metadata-catalog-searchcontroller -n processing --set elasticsearch.host=elasticsearch-processing-es-coordinating.database.svc.cluster.local 
 ```
 
 ### core-ingestion
