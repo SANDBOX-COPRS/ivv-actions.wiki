@@ -251,6 +251,8 @@ ansible-playbook deploy-rs-addon.yaml \
 
 ### L0U
 
+#### Update the properties files
+
 - In the `stream-definition.properties`:
   - Change the output of the definition from `:catalog-jobs` to `:catalog-job`
   - Add a space in between the `:` and the name of the ressource, from `filter-input-l0u:filter` to `filter-input-l0u: filter`
@@ -259,9 +261,31 @@ ansible-playbook deploy-rs-addon.yaml \
   - Add the line: `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/processing', operator: 'Exists'}]}]}}`
   - Update the values of `deployer.ew-l0u.kubernetes.liveness-probe-period` and `deployer.ew-l0u.kubernetes.liveness-probe-timeout` to 60
   - Update the value of `app.pw-l0u.mongo.authenticationDatabase` to coprs
+- In the file `additionnal_resources/Secret.yaml`, update the values' part like so:
+```YAML
+[...]
+data:
+  obs.accessKey: "{{ s2.s3.access_key }}"
+  obs.secretKey: "{{ s2.s3.secret_key }}"
+[...]
+data:
+  mongo.password: "{{ s2.mongodb.password }}"
+  mongo.username: "{{ s2.mongodb.username }}"
+  obs.accessKey: "{{ s2.s3.access_key }}"
+  obs.secretKey: "{{ s2.s3.secret_key }}"
+[...]
+```
+
+#### Create the new zip file
+
+`zip -r RS_ADDON_S2_L0U_0.9.0-RC1.zip RS_ADDON_S2_L0U_0.9.0-RC1_Release_Note.pdf RS_ADDON_S2_L0U_0.9.0-RC1_Manifest.json RS_ADDON_S2_L0U_0.9.0-RC1_Executables`
+
+#### Deploy the stream
+`ansible-playbook deploy-rs-addon.yaml -i inventory/mycluster/hosts.yaml -e rs_addon_location=<PATH_OF_THE_ZIP>/RS_ADDON_S2_L0U_0.9.0-RC1.zip -e stream_name=s2-l0u`
 
 ### L0C
 
+#### Update the properties files
 - In the `stream-definition.properties`, change the output of the definition:
   - From `:catalog-jobs` to `:catalog-job`
 - In the `stream-parameters.properties`:
@@ -284,6 +308,27 @@ ansible-playbook deploy-rs-addon.yaml \
           storage: 2Gi
       storageClassName: ceph-fs
     ```
+  - Update the values' part of the secret's yaml like so:
+```YAML
+[...]
+data:
+  obs.accessKey: "{{ s2.s3.access_key }}"
+  obs.secretKey: "{{ s2.s3.secret_key }}"
+[...]
+data:
+  mongo.password: "{{ s2.mongodb.password }}"
+  mongo.username: "{{ s2.mongodb.username }}"
+  obs.accessKey: "{{ s2.s3.access_key }}"
+  obs.secretKey: "{{ s2.s3.secret_key }}"
+[...]
+```
+
+#### Create the new zip file
+
+`zip -r RS_ADDON_S2_L0C_0.9.0-RC1.zip RS_ADDON_S2_L0C_0.9.0-RC1_Release_Note.pdf RS_ADDON_S2_L0C_0.9.0-RC1_Manifest.json RS_ADDON_S2_L0C_0.9.0-RC1_Executables`
+
+#### Deploy the stream
+`ansible-playbook deploy-rs-addon.yaml -i inventory/mycluster/hosts.yaml -e rs_addon_location=<PATH_OF_THE_ZIP>/RS_ADDON_S2_L0C_0.9.0-RC1.zip -e stream_name=s2-l0c`
 
 ## Copy the DEM_GLOBEF on the /dem partition using the execution worker:
 
