@@ -167,6 +167,12 @@ helm install rs-metadata-catalog-searchcontroller rs-helm/rs-metadata-catalog-se
 - Add the nodeAffinity configuration anywhere in the file  (adapt the label to your value) :
   - `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/core_processing', operator: 'Exists'}]}]}}`
 
+- Update buckets for S2 products:
+  - from `app.*.obs.bucket.s2-l0-gr=rs-s2-l0c-gr` to `app.*.obs.bucket.s2-l0-gr=rs-s2-l0c`
+  - from `app.*.obs.bucket.s2-l0-ds=rs-s2-l0c-ds` to `app.*.obs.bucket.s2-l0-ds=rs-s2-l0c`
+  - from `app.*.obs.bucket.s2-l0-gr-zip=rs-s2-l0c-gr-zip` to `app.*.obs.bucket.s2-l0-gr-zip=rs-s2-l0c-zip`
+  - from `app.*.obs.bucket.s2-l0-ds-zip=rs-s2-l0c-ds-zip` to `app.*.obs.bucket.s2-l0-ds-zip=rs-s2-l0c-zip`
+
 ### core-auxip
 
 - Copy the configuration used for core-ingestion
@@ -176,7 +182,7 @@ processor.ingestion-uncompress=docker:artifactory.coprs.esa-copernicus.eu/werum-
 ```
 - In the file `stream-definition.properties`, change the stream definition to:
 ```
-ingestion-trigger | ingestion-filter | ingestion-worker | ingestion-uncompress > :catalog-jobs
+ingestion-trigger | ingestion-filter | ingestion-worker | ingestion-uncompress > :catalog-job
 ```
 - Change the inbox parameters to match the S2_AUX_ZIP parameters and regex
 - Add the compression-worker applications parameters:
@@ -187,18 +193,18 @@ ingestion-trigger | ingestion-filter | ingestion-worker | ingestion-uncompress >
 Once the rs-core are configured, zip the configuration and use the [infrastructure](https://github.com/COPRS/infrastructure/tree/release/0.7.0) playbook to deploy the streams :
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
-    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-ingestion-zip> \
-  -e stream_name=ingestion -b
+    -i inventory/sample/hosts.yaml -e rs_addon_location=<path-to-rs-core-ingestion-zip> \
+  -e stream_name=ingestion
 ```
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
-    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-auxip-zip> \
-  -e stream_name=auxip -b
+    -i inventory/sample/hosts.yaml -e rs_addon_location=<path-to-rs-core-auxip-zip> \
+  -e stream_name=auxip
 ```
 ```bash
 ansible-playbook deploy-rs-addon.yaml \     
-    -i inventory/sample/hosts.ini -e rs_addon_location=<path-to-rs-core-metadata-zip> \
-  -e stream_name=metadata -b -e rs_addon_url.scheme=''
+    -i inventory/sample/hosts.yaml -e rs_addon_location=<path-to-rs-core-metadata-zip> \
+  -e stream_name=metadata
 ```
 
 ## Ingest data through the mock
@@ -215,3 +221,41 @@ ansible-playbook deploy-rs-addon.yaml \
 
 - Go to `/var/lib/dav/data/NOMINAL/AUX`
 - Copy the AUX files from the bucket to the current folder: `s3cmd get -r <my-s3-bucket-folder> .`
+
+## RS-addons deployment
+
+### L0U
+
+- In the `stream-definition.properties`:
+  - Change the output of the definition from `:catalog-jobs` to `:catalog-job`
+  - Add a space in between the `:` and the name of the ressource, from `filter-input-l0u:filter` to `filter-input-l0u: filter`
+  - Add a space in between the `:` and the name of the ressource, from `router-output-l0u:router` to `router-output-l0u: router`
+- In the `stream-parameters.properties`:
+  - Add the line: `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/processing', operator: 'Exists'}]}]}}`
+  - Update the values of `deployer.ew-l0u.kubernetes.liveness-probe-period` and `deployer.ew-l0u.kubernetes.liveness-probe-timeout` to 60
+  - Update the value of `app.pw-l0u.mongo.authenticationDatabase` to coprs
+
+### L0C
+
+- In the `stream-definition.properties`, change the output of the definition:
+  - From `:catalog-jobs` to `:catalog-job`
+- In the `stream-parameters.properties`:
+  - Add the line `deployer.*.kubernetes.affinity.nodeAffinity={ requiredDuringSchedulingIgnoredDuringExecution: { nodeSelectorTerms: [ { matchExpressions: [ { key: 'node-role.kubernetes.io/processing', operator: 'Exists'}]}]}}`
+  - Update the values of `deployer.ew-l0c.kubernetes.liveness-probe-period` and `deployer.ew-l0c.kubernetes.liveness-probe-timeout` to 60
+  - Update the value of `app.pw-l0c.mongo.authenticationDatabase` to coprs
+- In additional_resources (only for IVV/DEV environment):
+  - Create a file `PVC.yaml`:
+    ```YAML
+    kind: PersistentVolumeClaim
+    apiVersion: v1
+    metadata:
+      name: s2-dem
+      namespace: processing
+    spec:
+      accessModes:
+        - ReadWriteMany
+      resources:
+        requests:
+          storage: 2Gi
+      storageClassName: ceph-fs
+    ```
