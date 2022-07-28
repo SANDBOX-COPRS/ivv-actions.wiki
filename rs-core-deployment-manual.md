@@ -259,3 +259,8 @@ ansible-playbook deploy-rs-addon.yaml \
           storage: 2Gi
       storageClassName: ceph-fs
     ```
+
+## Copy the DEM_GLOBEF on the /dem partition using the execution worker:
+
+- Download locally the **DEM_GLOBEF** from s3://testdata-rs-ivv/dem/S2/S2__OPER_DEM_GLOBEF_PDMC_20091210T235100_S20091210T235134.DBL
+- Copy the folder `S2__OPER_DEM_GLOBEF_PDMC_20091210T235100_S20091210T235134.DBL` on the `/dem` partition of the PVC `processing/dem` using kubectl cp and the execution worker pod (the preparation worker loops in error if this file is not present)
