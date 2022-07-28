@@ -68,6 +68,11 @@ db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: 
 use pw-l0u
 ```
 
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `pw-l0u` database:
+```bash
+db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "pw-l0u" }, { role: "readWrite", db: "pw-l0u" } ] } )
+```
+
 - Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `coprs` database:
 ```bash
 db.grantRolesToUser(
@@ -77,7 +82,27 @@ db.grantRolesToUser(
       { role: "readWrite", db: "pw-l0u" }
     ]
 )
+```
 
+- Switch to the `pw-l0c` database:
+```bash
+use pw-l0c
+```
+
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `pw-l0c` database:
+```bash
+db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "pw-l0c" }, { role: "readWrite", db: "pw-l0c" } ] } )
+```
+
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `coprs` database:
+```bash
+db.grantRolesToUser(
+    "coprs",
+    [
+      { role: "userAdmin", db: "pw-l0c" },
+      { role: "readWrite", db: "pw-l0c" }
+    ]
+)
 ```
 
 ## Create the Object Storage buckets
