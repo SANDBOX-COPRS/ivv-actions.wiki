@@ -105,6 +105,16 @@ db.grantRolesToUser(
 )
 ```
 
+- Switch to the `admin` database:
+```bash
+use admin
+```
+
+- Grant the `root` role on the `admin` database:
+```bash
+db.grantRolesToUser('coprs', [{ role: 'root', db: 'admin' }])
+```
+
 ## Create the Object Storage buckets
 
 Following the [documention](https://github.com/COPRS/production-common/blob/1.3.0-rc1/processing-common/doc/buckets.md#bucket-initialization), create the buckets in the Object Storage. You can use the following commands depending of the client you use :
