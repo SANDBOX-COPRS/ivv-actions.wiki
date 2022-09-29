@@ -63,6 +63,11 @@ use coprs
 db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "coprs" }, { role: "readWrite", db: "coprs" } ] } )
 ```
 
+- Insert a sequence for the rs-addon S1 & S3 :
+```bash
+db.sequence.insert({_id: "appDataJob",seq: 0})
+```
+
 - Switch to the `pw-l0u` database:
 ```bash
 use pw-l0u
