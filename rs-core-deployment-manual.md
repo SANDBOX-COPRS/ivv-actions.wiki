@@ -115,6 +115,11 @@ db.grantRolesToUser(
 use admin
 ```
 
+- Create the coprs user and grant the `userAdmin` & `readWrite` roles on the `pw-l0c` database:
+```bash
+db.createUser( { user: "coprs", pwd: "coprs", roles: [ { role: "userAdmin", db: "pw-l0c" }, { role: "readWrite", db: "pw-l0c" }, { role: "userAdmin", db: "pw-l0u" }, { role: "readWrite", db: "pw-l0u" }, { role: "userAdmin", db: "coprs" }, { role: "readWrite", db: "coprs" }, ] } )
+```
+
 - Grant the `root` role on the `admin` database:
 ```bash
 db.grantRolesToUser('coprs', [{ role: 'root', db: 'admin' }])
