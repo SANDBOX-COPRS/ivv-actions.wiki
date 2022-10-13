@@ -36,12 +36,12 @@ $ ssh <username>@<cluster-ip>`
 
 ## Principaux services exposés
 
-|    Nom du service   |                     URL                    |         Ressources disponibles via l'IHM            |       Authentification       |
-|---------------------|--------------------------------------------|-----------------------------------------------------|------------------------------|
-|       grafana       |    https://monitoring.\<domain-name\>/     |             Dashboards de monitoring                |           keycloak           |
-|        scdf         |    https://processing.\<domain-name\>/     |              Chaînes de processing                  |           keycloak           |
-|   user-web-client   |  https://processing.\<domain-name\>/uwc/   |                 User Web Client                     |           keycloak           |
-|       graylog       |     https://security.\<domain-name\>/      |       Dashboards et autres ressources graylog       |           keycloak           |
-| kibana - processing | https://processing.\<domain-name\>/kibana/ | Traces de processing et autres topics elasticsearch |           keycloak           |
-|      keycloak       |        https://iam.\<domain-name\>/        |             Gestion des utilisateurs                | keycloak (profil superadmin) |
-| kibana - security   |  https://security.\<domain-name\>/kibana/  |      Topics du cluster elasticsearch security       |           keycloak           |
+|    Nom du service   |                     URL                   |         Ressources disponibles via l'IHM            |       Authentification       |
+|---------------------|-------------------------------------------|-----------------------------------------------------|------------------------------|
+|       grafana       |    https://monitoring.<domain-name\>/     |             Dashboards de monitoring                |           keycloak           |
+|        scdf         |    https://processing.<domain-name\>/     |              Chaînes de processing                  |           keycloak           |
+|   user-web-client   |  https://processing.<domain-name\>/uwc/   |                 User Web Client                     |           keycloak           |
+|       graylog       |     https://security.<domain-name\>/      |       Dashboards et autres ressources graylog       |           keycloak           |
+| kibana - processing | https://processing.<domain-name\>/kibana/ | Traces de processing et autres topics elasticsearch |           keycloak           |
+|      keycloak       |        https://iam.<domain-name\>/        |             Gestion des utilisateurs                | keycloak (profil superadmin) |
+| kibana - security   |  https://security.<domain-name\>/kibana/  |      Topics du cluster elasticsearch security       |           keycloak           |
