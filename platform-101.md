@@ -12,12 +12,23 @@ Facultatif dans le cas d'une connexion uniquement via safescale :
 
 ### Se connecter via safescale
 
-- Dans un terminal, taper la commande `safescale ssh connect gw-<cluster-name>`
+- Dans un terminal, taper la commande :
+```bash
+$ safescale ssh connect gw-<cluster-name>`
+```
 
 ### Se connecter avec des identifiants keycloak
 
-- Récupérer l'adresse ip de la plateforme en utilisant la commande : `safescale cluster inspect <cluster-name> | jq -r '."result"."primary_public_ip"'`
-- Se connecter à cette adresse ip avec les identifiants keycloak : `ssh <username>@<cluster-ip>`
+- Récupérer l'adresse ip de la plateforme en utilisant la commande : 
+```bash
+$ safescale cluster inspect <cluster-name> | jq -r '."result"."primary_public_ip"'
+```
+- Se connecter à cette adresse ip avec les identifiants keycloak : 
+```bash
+$ ssh <username>@<cluster-ip>`
+```
+
+**Attention** : par défaut, les utilisateurs n'ont pas de kubeconfig. Il faut le récupérer dans le home safescale `/home/safescale/.kube/config` avec un compte root.
 
 ## Utiliser kubectl depuis l'extérieur de la plateforme
 
