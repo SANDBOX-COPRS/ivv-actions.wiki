@@ -2,14 +2,20 @@
 
 ## Se connecter en ssh à la plateforme
 
+### Pré-requis
+
+- safescale v22.06.0 est installé
+- safescaled est lancé
+
+Facultatif dans le cas d'une connexion uniquement via safescale :
+- un compte utilisateur a été créé sur keycloak
+
 ### Se connecter via safescale
 
-- Vérifier que safescaled est lancé
 - Dans un terminal, taper la commande `safescale ssh connect gw-<cluster-name>`
 
 ### Se connecter avec des identifiants keycloak
 
-- Vérifier que safescaled est lancé
 - Récupérer l'adresse ip de la plateforme en utilisant la commande : `safescale cluster inspect <cluster-name> | jq -r '."result"."primary_public_ip"'`
 - Se connecter à cette adresse ip avec les identifiants keycloak : `ssh <username>@<cluster-ip>`
 
