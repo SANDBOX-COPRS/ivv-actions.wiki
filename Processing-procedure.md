@@ -124,6 +124,8 @@ To delete EDIP and XBIP sessions:
      - l0_segment
      - session
  - buckets:
+**Disclaimer**: Some buckets are shared with the CSFRANCE dev team (ie rs-session-files), before deletion see with the DEV team.
+                Never delete content under rs-s2-dem and rs-s2-grid.
    - delete all related entries in the buckets:
      - rs-l0-segments
      - rs-l0-segments-zip
